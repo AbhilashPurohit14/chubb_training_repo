@@ -1,0 +1,167 @@
+use("IndexDemoDB")
+switched to db IndexDemoDB
+db.createCollection("employees")
+{ ok: 1 }
+for (let i = 1; i <= 100000; i += 1000) {
+
+    let employees = [];
+    for (let j = i; j < i + 1000; j++) {
+
+        employees.push({
+            employeeId: j,
+            name: "Employee" + j,
+            email: "employee" + j + "@example.com",
+            department: ["IT", "HR", "Finance", "Sales"][j % 4],
+            salary: 30000 + (j % 70000),
+            city: ["Hyderabad", "Mumbai", "Delhi"][j % 3]
+        });
+    }
+
+    db.employees.insertMany(employees);
+}
+{
+    '962': ObjectId('6b17f005d1d2a0034cb410fa'),
+    '963': ObjectId('6b17f005d1d2a0034cb410fb'),
+    '964': ObjectId('6b17f005d1d2a0034cb410fc'),
+    '965': ObjectId('6b17f005d1d2a0034cb410fd'),
+    '966': ObjectId('6b17f005d1d2a0034cb410fe'),
+    '967': ObjectId('6b17f005d1d2a0034cb410ff'),
+    '968': ObjectId('6b17f005d1d2a0034cb41100'),
+    '969': ObjectId('6b17f005d1d2a0034cb41101'),
+    '970': ObjectId('6b17f005d1d2a0034cb41102'),
+    '971': ObjectId('6b17f005d1d2a0034cb41103'),
+    '972': ObjectId('6b17f005d1d2a0034cb41104'),
+    '973': ObjectId('6b17f005d1d2a0034cb41105'),
+    '974': ObjectId('6b17f005d1d2a0034cb41106'),
+    '975': ObjectId('6b17f005d1d2a0034cb41107'),
+    '976': ObjectId('6b17f005d1d2a0034cb41108'),
+    '977': ObjectId('6b17f005d1d2a0034cb41109'),
+    '978': ObjectId('6b17f005d1d2a0034cb4110a'),
+    '979': ObjectId('6b17f005d1d2a0034cb4110b'),
+    '980': ObjectId('6b17f005d1d2a0034cb4110c'),
+    '981': ObjectId('6b17f005d1d2a0034cb4110d'),
+    '982': ObjectId('6b17f005d1d2a0034cb4110e'),
+    '983': ObjectId('6b17f005d1d2a0034cb4110f'),
+    '984': ObjectId('6b17f005d1d2a0034cb41110'),
+    '985': ObjectId('6b17f005d1d2a0034cb41111'),
+    '986': ObjectId('6b17f005d1d2a0034cb41112'),
+    '987': ObjectId('6b17f005d1d2a0034cb41113'),
+    '988': ObjectId('6b17f005d1d2a0034cb41114'),
+    '989': ObjectId('6b17f005d1d2a0034cb41115'),
+    '990': ObjectId('6b17f005d1d2a0034cb41116'),
+    '991': ObjectId('6b17f005d1d2a0034cb41117'),
+    '992': ObjectId('6b17f005d1d2a0034cb41118'),
+    '993': ObjectId('6b17f005d1d2a0034cb41119'),
+    '994': ObjectId('6b17f005d1d2a0034cb4111a'),
+    '995': ObjectId('6b17f005d1d2a0034cb4111b'),
+    '996': ObjectId('6b17f005d1d2a0034cb4111c'),
+    '997': ObjectId('6b17f005d1d2a0034cb4111d'),
+    '998': ObjectId('6b17f005d1d2a0034cb4111e'),
+    '999': ObjectId('6b17f005d1d2a0034cb4111f')
+  }
+}
+db.employees.countDocuments()
+100000
+db.employees.getIndexes()
+[ { v: 2, key: { _id: 1 }, name: '_id_' } ]
+db.employees.find({
+    email: "employee75000@example.com"
+})
+{
+  _id: ObjectId('6b17f004d1d2a0034cb3af77'),
+  employeeId: 75000,
+  name: 'Employee75000',
+  email: 'employee75000@example.com',
+  department: 'IT',
+  salary: 35000,
+  city: 'Hyderabad'
+}
+db.employees.find({
+    email: "employee75000@example.com"
+}).explain("executionStats").executionStats
+{
+  executionSuccess: true,
+  nReturned: 1,
+  executionTimeMillis: 103,
+  executionTimeMicros: 103460,
+  totalKeysExamined: 0,
+  totalDocsExamined: 100000,
+  executionStages: {
+    isCached: false,
+    stage: 'COLLSCAN',
+    filter: { email: [Object] },
+    nReturned: 1,
+    executionTimeMillisEstimate: 83,
+    works: 100001,
+    advanced: 1,
+    needTime: 99999,
+    needYield: 0,
+    saveState: 4,
+    restoreState: 4,
+    isEOF: 1,
+    nss: 'IndexDemoDB.employees',
+    direction: 'forward',
+    docsExamined: 100000,
+    seeks: 0
+  }
+}
+db.employees.createIndex({ email: 1 })
+email_1
+db.employees.find({
+    email: "employee75000@example.com"
+}).explain("executionStats").executionStats
+{
+  executionSuccess: true,
+  nReturned: 1,
+  executionTimeMillis: 21,
+  executionTimeMicros: 21597,
+  totalKeysExamined: 1,
+  totalDocsExamined: 1,
+  executionStages: {
+    isCached: false,
+    stage: 'FETCH',
+    nReturned: 1,
+    executionTimeMillisEstimate: 12,
+    works: 2,
+    advanced: 1,
+    needTime: 0,
+    needYield: 0,
+    saveState: 1,
+    restoreState: 1,
+    isEOF: 1,
+    nss: 'IndexDemoDB.employees',
+    docsExamined: 1,
+    alreadyHasObj: 0,
+    inputStage: {
+      stage: 'IXSCAN',
+      nReturned: 1,
+      executionTimeMillisEstimate: 12,
+      works: 2,
+      advanced: 1,
+      needTime: 0,
+      needYield: 0,
+      saveState: 1,
+      restoreState: 1,
+      isEOF: 1,
+      nss: 'IndexDemoDB.employees',
+      keyPattern: [Object],
+      indexName: 'email_1',
+      isMultiKey: false,
+      multiKeyPaths: [Object],
+      isUnique: false,
+      isSparse: false,
+      isPartial: false,
+      indexVersion: 2,
+      direction: 'forward',
+      indexBounds: [Object],
+      keysExamined: 1,
+      seeks: 1,
+      dupsTested: 0,
+      dupsDropped: 0,
+      peakTrackedMemBytes: 0
+    }
+  }
+}
+IndexDemoDB
+
+
