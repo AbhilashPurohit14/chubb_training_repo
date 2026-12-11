@@ -1,0 +1,77 @@
+
+<div class="container">
+
+  <h3>Student Marks Management</h3>
+
+  <div class="card">
+    <h4>Parent Component – Result Summary</h4>
+    <hr>
+
+    <div class="row">
+      <span>Student Name</span>
+      <span>{{ studentName }}</span>
+    </div>
+
+    <div class="row">
+      <span>Total Marks</span>
+      <b>{{ totalMarks }} / 300</b>
+    </div>
+
+    <div class="row">
+      <span>Percentage</span>
+      <b>{{ percentage | number:'1.2-2' }}%</b>
+    </div>
+
+    <div class="row">
+      <span>Result</span>
+      <b [style.color]="result === 'PASS' ? 'green' : 'red'">
+        {{ result }}
+      </b>
+    </div>
+  </div>
+
+  <div class="communication">
+    <span>⬇ input()</span>
+    <span>⬆ output()</span>
+  </div>
+
+  <app-update-marks
+    [marks]="marks"
+    (marksChange)="updateMarks($event)">
+  </app-update-marks>
+
+</div>
+
+<style>
+.container {
+  max-width: 500px;
+  margin: 20px auto;
+  padding: 15px;
+  font-family: Arial, sans-serif;
+  background: white;
+}
+
+.card {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 10px;
+}
+
+h3 { font-size: 18px; }
+h4 { font-size: 14px; }
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 0;
+  font-size: 13px;
+}
+
+.communication {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  font-size: 12px;
+  color: #555;
+}
+</style>

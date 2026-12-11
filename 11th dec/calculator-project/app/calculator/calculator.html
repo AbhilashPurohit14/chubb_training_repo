@@ -1,0 +1,10 @@
+<h1>CALCULATOR APP</h1>
+<p>CLick on button button to perform that operation</p>
+<button (click)="addNum = calcService.add()">Add</button>
+<button (click)="subNum = calcService.sub()">Subtract</button>
+<button (click)="mulNum = calcService.mul()">Multiply</button>
+<button (click)="divNum = calcService.div()">Divide</button>
+<p>Addition Result: {{ addNum }}</p>
+<p>Subtraction Result: {{ subNum }}</p>
+<p>Multiplication Result: {{ mulNum }}</p>
+<p>Division Result: {{ divNum }}</p>
