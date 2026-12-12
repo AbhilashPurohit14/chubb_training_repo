@@ -1,0 +1,46 @@
+<main class = "main">
+    <section class = "welcome">
+        <h3>Welcome to AP's Retail App!</h3>
+        <p>Discover latest products at great prices.</p>
+        <button routerLink="/products">Shop Now</button>
+    </section>
+    <div class="search-container">
+        <input
+            type="text"
+            placeholder="Search for products..."
+            [(ngModel)]="searchTerm"
+        >
+
+        <button [routerLink]="['/products']"
+                [queryParams]="{search: searchTerm}">
+            Search
+        </button>
+    </div>
+    <section class = "featured-products">
+        <h3>Featured Products</h3>
+        <section class = "products-list">
+        <article class = "product">
+            <img src="https://cdn.dummyjson.com/product-images/electronics/apple-airpods-max-silver/thumbnail.webp" alt="Headphones">
+            <p>Wireless Headphones</p>
+            <p>Rs. 25499</p>
+        </article>
+        <article class = "product">
+            <img src="https://cdn.dummyjson.com/product-images/mens-watches/rolex-cellini-moonphase/thumbnail.webp" alt="Watch">
+            <p>Luxury Watch</p>
+            <p>Rs. 49999</p>
+        </article>
+        <article class = "product">
+            <img src="https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/thumbnail.webp" alt="Laptop">
+            <p>Apple MacBook Pro</p>
+            <p>Rs. 174999</p>
+        </article>
+    </section>
+    </section>
+    <footer class = "footer">
+        <nav>
+            <a routerLink="/about">About</a>
+            <a routerLink="/contact">Contact</a>
+            <p>AP's Retail App</p>
+        </nav>
+    </footer>
+</main>

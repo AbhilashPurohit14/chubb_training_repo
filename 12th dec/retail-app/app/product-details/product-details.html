@@ -1,0 +1,11 @@
+@if (product) {
+    <div class="details-container">
+        <img [src]="product.thumbnail" [alt]="product.title">
+        <h2>{{ product.title }}</h2>
+        <p>{{ product.description }}</p>
+        <h3>Price: ${{ product.price }}</h3>
+        <p>Rating: {{ product.rating }} ⭐</p>
+        <p>Category: {{ product.category }}</p>
+        <p>Brand: {{ product.brand }}</p>
+    </div>
+}

@@ -1,0 +1,33 @@
+.details-container {
+    max-width: 850px;
+    margin: 40px auto;
+    padding: 35px;
+    background-color: #f4f8f8;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    font-family: Arial, sans-serif;
+}
+
+.details-container img {
+    width: 280px;
+    height: 280px;
+    object-fit: contain;
+    margin-bottom: 20px;
+}
+
+.details-container h2 {
+    color: #367477;
+    font-size: 26px;
+}
+
+.details-container p {
+    color: #555;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.details-container h3 {
+    color: #287a70;
+    font-size: 22px;
+}
