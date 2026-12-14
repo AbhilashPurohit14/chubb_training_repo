@@ -1,0 +1,88 @@
+/* Main Page */
+body {
+    background-color: #f3f6fa;
+    font-family: Arial, sans-serif;
+}
+
+/* Form Container */
+form {
+    width: 450px;
+    margin: 30px auto;
+    padding: 25px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Main Heading */
+h2 {
+    text-align: center;
+    color: #34495e;
+    margin-top: 30px;
+}
+
+/* Subheadings */
+h3 {
+    color: #526579;
+    margin-top: 20px;
+}
+
+/* Labels */
+label {
+    display: block;
+    margin-bottom: 7px;
+    font-weight: bold;
+    color: #444;
+}
+
+/* Input Fields */
+input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-size: 14px;
+}
+
+/* Input Focus */
+input:focus {
+    outline: none;
+    border-color: #5b9bd5;
+}
+
+/* Buttons */
+button {
+    padding: 9px 15px;
+    margin: 5px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    background-color: #5b9bd5;
+    color: white;
+}
+
+/* Remove Button */
+button[type="button"] {
+    background-color: #e58b8b;
+}
+
+/* Submit Button */
+button[type="submit"] {
+    background-color: #4caf82;
+    width: 100%;
+    margin: 15px 0 0;
+}
+
+/* Disabled Buttons */
+button:disabled {
+    background-color: #b8b8b8;
+    cursor: not-allowed;
+}
+
+/* Hover Effect */
+button:not(:disabled):hover {
+    opacity: 0.85;
+}
