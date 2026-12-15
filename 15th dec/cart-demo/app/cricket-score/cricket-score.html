@@ -1,0 +1,22 @@
+<div class = "main">
+    <h2>Live Cricket Score</h2>
+    <h1>{{score | async}}</h1>
+
+    <p> Total Runs</p>
+
+    <button (click)="incScore1()">+1</button>
+    <button (click)="incScore4()">+4</button>
+    <button (click)="incScore6()">+6</button>
+    <br><br>
+    <button (click)="resetScore()">Reset</button>
+    <div class="subscriber">
+        <h3>Subscriber 1</h3>
+        <h2>{{ sub1 ?? '—' }}</h2>
+        <button (click)="subscribe1()">Subscribe</button>
+    </div>
+    <div class="subscriber">
+        <h3>Subscriber 2</h3>
+        <h2>{{ sub2 ?? '—' }}</h2>
+        <button (click)="subscribe2()">Subscribe</button>
+    </div>
+</div>
