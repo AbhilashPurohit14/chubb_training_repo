@@ -8,14 +8,14 @@ import {
 import { loggingInterceptor } from './logging-interceptor';
 import { headerInterceptor } from './header-interceptor';
 import { errorInterceptor } from './error-interceptor';
-
+import { perfMonitoringInterceptor } from './perf-monitoring-interceptor';
 export const appConfig: ApplicationConfig = {
 
   providers: [
 
     provideHttpClient(
 
-      withInterceptors([loggingInterceptor, headerInterceptor, errorInterceptor])
+      withInterceptors([loggingInterceptor, headerInterceptor, errorInterceptor, perfMonitoringInterceptor])
 
     )
 
