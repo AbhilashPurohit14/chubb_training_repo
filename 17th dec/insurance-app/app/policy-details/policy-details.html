@@ -1,0 +1,26 @@
+<div class="container">
+
+    @if (policy) {
+
+        <h2>{{ policy.name }}</h2>
+
+        <p>{{ policy.description }}</p>
+
+        <h3>Policy Information</h3>
+
+        <p>Policy ID: {{ policy.id }}</p>
+
+        <p>Annual Premium: ₹{{ policy.premium }}</p>
+
+        <p>Coverage Amount: ₹{{ policy.coverage }}</p>
+
+    }
+    @else {
+
+        <h2>Policy Not Found!</h2>
+
+        <p>The requested insurance policy does not exist.</p>
+
+    }
+
+</div>

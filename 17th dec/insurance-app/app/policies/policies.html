@@ -1,0 +1,29 @@
+<div class="container">
+
+    <h2>Available Insurance Policies</h2>
+
+    <div class="policy-list">
+
+        @for (policy of policyList; track policy.id) {
+
+            <div class="policy-card">
+
+                <h3>{{ policy.name }}</h3>
+
+                <p>{{ policy.description }}</p>
+
+                <p>Premium: ₹{{ policy.premium }}</p>
+
+                <p>Coverage: ₹{{ policy.coverage }}</p>
+
+                <button [routerLink]="['/policy-details', policy.id]">
+                    View Details
+                </button>
+
+            </div>
+
+        }
+
+    </div>
+
+</div>
