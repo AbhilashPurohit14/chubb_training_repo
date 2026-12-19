@@ -1,0 +1,17 @@
+<h2>Login</h2>
+
+<form (ngSubmit)="login()">
+  <p>Username: <input name="username" [(ngModel)]="username" /></p>
+  <p>Password: <input name="password" type="password" [(ngModel)]="password" /></p>
+  <button type="submit">Login</button>
+</form>
+
+@if (error) {
+  <p style="color: crimson">{{ error }}</p>
+}
+
+<p>Admin: admin / admin123 | User: user / user123</p>
+
+<hr />
+<button type="button" (click)="demo('admin', 'admin123')">Demo Admin</button>
+<button type="button" (click)="demo('user', 'user123')">Demo User</button>

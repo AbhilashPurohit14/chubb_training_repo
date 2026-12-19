@@ -1,0 +1,10 @@
+@if (ticket) {
+  <h3>Ticket: #{{ ticket.id }}</h3>
+  <p>Title: {{ ticket.title }}</p>
+  <p>Priority: {{ ticket.priority }}</p>
+  <p>Status: {{ ticket.status }}</p>
+} @else {
+  <h3>Ticket not found</h3>
+  <p>No ticket exists with that ID.</p>
+}
+<p><a routerLink="/dashboard/tickets">Back to Tickets</a></p>
