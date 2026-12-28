@@ -1,0 +1,8 @@
+﻿<h2>Movie Recommendations</h2>
+
+@foreach (var movie in ViewBag.Movies)
+{
+    <p>@movie</p>
+}
+
+<a asp-controller="Movie" asp-action="Index">Back to Movies</a>

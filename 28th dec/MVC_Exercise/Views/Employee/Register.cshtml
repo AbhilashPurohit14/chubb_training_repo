@@ -1,0 +1,43 @@
+﻿@model MVC_Exercise.Models.Employee
+
+<h2>Employee Registration</h2>
+
+<form asp-action="Register" method="post">
+    <p>
+        <label asp-for="Id"></label><br />
+        <input asp-for="Id" />
+        <span asp-validation-for="Id"></span>
+    </p>
+
+    <p>
+        <label asp-for="Name"></label><br />
+        <input asp-for="Name" />
+        <span asp-validation-for="Name"></span>
+    </p>
+
+    <p>
+        <label asp-for="Email"></label><br />
+        <input asp-for="Email" />
+        <span asp-validation-for="Email"></span>
+    </p>
+
+    <p>
+        <label asp-for="Department"></label><br />
+        <input asp-for="Department" />
+        <span asp-validation-for="Department"></span>
+    </p>
+
+    <p>
+        <label asp-for="Experience"></label><br />
+        <input asp-for="Experience" />
+        <span asp-validation-for="Experience"></span>
+    </p>
+
+    <p>
+        <label asp-for="Salary"></label><br />
+        <input asp-for="Salary" />
+        <span asp-validation-for="Salary"></span>
+    </p>
+
+    <button type="submit">Register</button>
+</form>
