@@ -1,0 +1,18 @@
+<a routerLink="/products">Back to Products</a>
+
+@if (errorMessage()) {
+  <div style="color: red; margin-top: 16px;">
+    <h3>{{ errorMessage() }}</h3>
+  </div>
+}
+
+@if (product(); as p) {
+  <div style="margin-top: 16px; border: 1px solid #ddd; padding: 16px;">
+    <img [src]="p.thumbnail" [alt]="p.title" width="200" />
+    <h2>{{ p.title }}</h2>
+    <p><strong>Category:</strong> {{ p.category }}</p>
+    <p><strong>Price:</strong> ${{ p.price }}</p>
+    <p><strong>Stock:</strong> {{ p.stock }}</p>
+    <p><strong>Description:</strong> {{ p.description }}</p>
+  </div>
+}
